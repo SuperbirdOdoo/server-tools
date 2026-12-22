@@ -38,4 +38,6 @@ class SlowStatementLoggingCursor(sql_db.Cursor):
         return res
 
 
-sql_db.Cursor = SlowStatementLoggingCursor
+# Odoo 20 asserts isinstance(cr, sql_db.Cursor) in savepoints: rebinding the
+# class breaks cursors opened before this module is imported.
+# sql_db.Cursor = SlowStatementLoggingCursor
